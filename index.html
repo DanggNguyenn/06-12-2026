@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="icon"
+      href="https://scontent.fsgn2-7.fna.fbcdn.net/v/t39.30808-6/275854716_1009516859998712_3360791562563963516_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=174925&_nc_ohc=Nd-x8LBVkfEAX-8j_3d&_nc_ht=scontent.fsgn2-7.fna&oh=00_AfCE12FbrIzhS4MFFIpLnp91XXbAS27AcV3yTsAqHtNIHw&oe=640ADB19"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Gửi T❤</title>
+  </head>
+  <body>
+    <div class="falling-hearts" id="hearts"></div>
+    <audio id="bgm" src="./so-1-the-gioi.mp3" loop preload="auto"></audio>
+    <div class="wrapper">
+      <div class="loader">
+        <div class="cardHover">
+          <div class="inner one" style="--i: 1"></div>
+          <div class="inner two" style="--i: 1"></div>
+          <div class="inner three" style="--i: 1"></div>
+          <div class="box-heart">
+            <div class="heart"></div>
+          </div>
+        </div>
+      </div>
+      <button><p>Nhấn vào đây đi bae🖤</p></button>
+      <div class="content active">
+        <i class="fa-solid fa-xmark"></i>
+        <h1>Gửi em!</h1>
+        <p>
+          "💞Dear my Princess,
+Vậy là hành trình của chúng mình đã chính thức chạm mốc 2 năm rồi, PLT à. Nhìn lại từ những ngày đầu tiên, qua biết bao dịp đặc biệt từ 08/03 năm ngoái, những lần đón sinh nhật cùng nhau cho đến tận hôm nay, anh nhận ra sự xuất hiện của em chính là món quà lớn nhất trong cuộc đời mình.
+Cảm ơn em đã đến, đã biến thế giới của anh trở nên ấm áp, dịu dàng và ý nghĩa hơn bao giờ hết. Anh vẫn luôn biết mình chưa bao giờ là một người hoàn hảo, đôi lúc còn vụng về hay thiếu tinh tế, nhưng em chính là động lực lớn nhất để anh cố gắng hoàn thiện bản thân mỗi ngày.
+Bước sang năm thứ 3 này, anh hứa với em sẽ nỗ lực nhiều hơn nữa, cố gắng hết mình trong công việc và cuộc sống để xây dựng một tương lai thật vững vàng cho cả hai. Tất cả những gì anh đang làm đều hướng tới một mục tiêu duy nhất: sớm được rước em về chung một nhà, biến hai đứa mình thành một gia đình nhỏ thật sự.
+Chúc mừng kỷ niệm 2 năm của đôi mình. Mong công chúa của anh luôn bình an, xinh đẹp và giữ mãi nụ cười rạng rỡ như ánh nắng ban mai. Dù sau này có chuyện gì xảy ra, anh vẫn sẽ luôn ở đây, nắm chặt tay và đi cùng em qua mọi vui buồn. Yêu em nhiều, Trinh tồ của anh!💞"
+        </p>
+      </div>
+    </div>
+  </body>
+  <script>
+    var bgm = document.getElementById("bgm");
+    var heartsBox = document.getElementById("hearts");
+    var icons = ["❤", "💖", "💕", "💗", "🩷"];
+    function dropHeart() {
+      var h = document.createElement("span");
+      h.className = "fall-heart";
+      h.textContent = icons[Math.floor(Math.random() * icons.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 14 + Math.random() * 22 + "px";
+      var dur = 5 + Math.random() * 6;
+      h.style.animationDuration = dur + "s, " + (2 + Math.random() * 2) + "s";
+      heartsBox.appendChild(h);
+      setTimeout(function () { h.remove(); }, dur * 1000);
+    }
+    setInterval(dropHeart, 400);
+    var btn = document.querySelector("button");
+    var closeBtn = document.querySelector(".fa-xmark");
+    btn.addEventListener("click", () => {
+      document.querySelector(".wrapper").classList.add("active");
+      btn.style.display = "none";
+      bgm.play().catch(function () {});
+    });
+    closeBtn.addEventListener("click", () => {
+      document.querySelector(".wrapper").classList.remove("active");
+      btn.style.display = "block";
+    });
+  </script>
+</html>
